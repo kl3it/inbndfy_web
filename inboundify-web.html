@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inboundify — Paid Media & Trafficker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF3A0A;
+    --black:#000000;
+    --gray:#D9D9D9;
+    --white:#FFFFFF;
+    --soft:#f5f5f4;
+    --ink:#0d0d0d;
+    --muted:#6b6b6b;
+    --nav-h:74px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4,.mont{font-family:'Montserrat',sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  section{position:relative}
+  .eyebrow{
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;font-size:.74rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--orange);
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--orange);display:inline-block}
+
+  /* ---------- LOGO ---------- */
+  .logo{display:inline-flex;align-items:center;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .logo .iso{display:inline-block;position:relative;top:.02em}
+  .logo svg{display:block}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;
+    display:flex;align-items:center;
+    transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+  nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+  .nav-logo{color:var(--white);font-size:1.45rem;transition:color .35s}
+  nav.scrolled .nav-logo{color:var(--black)}
+  .nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+  .nav-links a{
+    text-decoration:none;color:rgba(255,255,255,.85);font-size:.92rem;font-weight:500;
+    letter-spacing:.01em;transition:color .25s;position:relative;
+  }
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--orange);transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-links a:hover{color:var(--white)}
+  nav.scrolled .nav-links a{color:#333}
+  nav.scrolled .nav-links a:hover{color:var(--black)}
+  .nav-cta{
+    background:var(--orange);color:var(--white)!important;padding:11px 22px;border-radius:6px;
+    font-family:'Montserrat';font-weight:600;font-size:.86rem!important;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta::after{display:none}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,58,10,.35)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--white);transition:.3s}
+  nav.scrolled .burger span{background:var(--black)}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:30px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.3,1);
+  }
+  .mobile-menu.open{transform:translateY(0)}
+  .mobile-menu a{color:var(--white);text-decoration:none;font-family:'Montserrat';font-weight:600;font-size:1.5rem}
+  .mobile-menu a.cta{color:var(--orange)}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;text-decoration:none;
+    font-family:'Montserrat';font-weight:600;font-size:.95rem;padding:15px 30px;border-radius:7px;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+  }
+  .btn-primary{background:var(--orange);color:var(--white)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,58,10,.4)}
+  .btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.3)}
+  .btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.06)}
+  .btn .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--black);min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:var(--nav-h)}
+  #nodes{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .hero::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 70% 50%,rgba(255,58,10,.16),transparent 55%)}
+  .hero .wrap{position:relative;z-index:3}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hero h1{
+    color:var(--white);font-weight:800;font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:26px;
+  }
+  .hero h1 .hl{color:var(--orange)}
+  .hero p.lead{color:rgba(255,255,255,.72);font-size:1.13rem;max-width:560px;margin-bottom:38px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-mark{display:flex;justify-content:center;align-items:center}
+  .hero-mark svg{width:min(360px,80%);height:auto;filter:drop-shadow(0 20px 60px rgba(255,58,10,.25))}
+  .hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero-scroll .line{width:1px;height:38px;background:linear-gradient(var(--orange),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{opacity:.2;transform:scaleY(.4);transform-origin:top}50%{opacity:1}100%{opacity:.2;transform:scaleY(1);transform-origin:top}}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec{padding:110px 0}
+  .sec-soft{background:var(--soft)}
+  .sec-dark{background:var(--black);color:var(--white)}
+  .sec-head{max-width:680px;margin-bottom:60px}
+  .sec-head h2{font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+  .sec-dark .sec-head p{color:rgba(255,255,255,.65)}
+
+  /* ---------- CLIENTES (cintillo) ---------- */
+  .clients{padding:50px 0;background:var(--white);border-bottom:1px solid #efefec}
+  .clients .label{text-align:center;font-family:'Montserrat';font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+  .marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;align-items:center;width:max-content;animation:scrollx 40s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .client-logo{font-family:'Montserrat';font-weight:700;font-size:1.4rem;letter-spacing:-.01em;color:#c8c8c5;white-space:nowrap;padding:0 36px;transition:color .3s;flex-shrink:0}
+  .client-logo:hover{color:#8c8c8c}
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(max-width:560px){.client-logo{font-size:1.1rem;padding:0 24px}}
+
+  /* ---------- DIFERENCIADOR ---------- */
+  .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .diff-card{padding:40px;border-radius:14px;border:1px solid #e6e6e3}
+  .diff-card.them{background:var(--white)}
+  .diff-card.us{background:var(--black);color:var(--white);border-color:var(--black)}
+  .diff-card h3{font-size:1.05rem;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .diff-card.them h3{color:var(--muted)}
+  .diff-card.us h3 .dot{color:var(--orange)}
+  .diff-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .diff-list li{display:flex;gap:12px;align-items:flex-start;font-size:1rem}
+  .diff-list li svg{flex-shrink:0;margin-top:3px}
+  .diff-card.them li{color:#888}
+  .diff-statement{grid-column:1/-1;text-align:center;margin-top:24px}
+  .diff-statement p{font-family:'Montserrat';font-weight:800;font-size:clamp(1.4rem,3.2vw,2.2rem);line-height:1.2;letter-spacing:-.01em}
+  .diff-statement .a{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+  .diff-statement .b{color:var(--orange)}
+
+  /* ---------- SERVICIOS ---------- */
+  .serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .serv-card{
+    background:var(--white);border:1px solid #e8e8e5;border-radius:13px;padding:30px 26px;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+  }
+  .serv-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--orange);transition:width .35s}
+  .serv-card:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(0,0,0,.09);border-color:transparent}
+  .serv-card:hover::before{width:100%}
+  .serv-ic{width:48px;height:48px;border-radius:11px;background:rgba(255,58,10,.09);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:background .3s}
+  .serv-card:hover .serv-ic{background:var(--orange)}
+  .serv-card:hover .serv-ic svg{stroke:var(--white)}
+  .serv-ic svg{stroke:var(--orange);transition:stroke .3s}
+  .serv-card h3{font-size:1.08rem;font-weight:700;margin-bottom:9px}
+  .serv-card p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+  /* ---------- METODOLOGIA ---------- */
+  .funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;position:relative}
+  .step{padding:42px 32px;position:relative;border:1px solid rgba(255,255,255,.12);text-align:center}
+  .step:not(:last-child){border-right:none}
+  .step .num{font-family:'Montserrat';font-weight:800;font-size:.8rem;letter-spacing:.18em;color:var(--orange);margin-bottom:18px}
+  .step .ring{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+  .step .ring svg{position:absolute;inset:0}
+  .step .ring span{font-family:'Montserrat';font-weight:800;font-size:1.5rem;color:var(--white)}
+  .step h3{font-size:1.25rem;font-weight:700;margin-bottom:10px}
+  .step p{color:rgba(255,255,255,.6);font-size:.92rem}
+  .step .flow{position:absolute;top:50%;right:-13px;width:26px;height:26px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);z-index:5;color:#fff}
+  .step:last-child .flow{display:none}
+
+  /* ---------- RESULTADOS ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .metric{text-align:left;padding:34px 30px;border-left:3px solid var(--orange);background:var(--soft);border-radius:0 12px 12px 0}
+  .metric .val{font-family:'Montserrat';font-weight:800;font-size:clamp(2.4rem,4.5vw,3.4rem);color:var(--black);line-height:1;letter-spacing:-.02em}
+  .metric .val .u{color:var(--orange)}
+  .metric .lbl{margin-top:14px;color:var(--muted);font-size:.92rem;line-height:1.45}
+  .res-note{margin-top:34px;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .res-note svg{flex-shrink:0;stroke:var(--orange)}
+
+  /* ---------- POR QUE ---------- */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .value{display:flex;gap:14px;align-items:flex-start}
+  .value .ic{width:40px;height:40px;flex-shrink:0;border-radius:9px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center}
+  .value h4{font-size:.98rem;font-weight:700;margin-bottom:3px}
+  .value p{font-size:.84rem;color:var(--muted);line-height:1.45}
+  .why-card{background:var(--black);color:#fff;border-radius:16px;padding:46px}
+  .why-card .qt{font-family:'Montserrat';font-weight:700;font-size:1.4rem;line-height:1.35;margin-bottom:26px}
+  .why-card .qt .hl{color:var(--orange)}
+  .arche{display:flex;gap:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:26px}
+  .arche div{flex:1}
+  .arche .t{color:var(--orange);font-family:'Montserrat';font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  .arche .n{font-family:'Montserrat';font-weight:700;font-size:1.05rem;margin-bottom:4px}
+  .arche p{font-size:.82rem;color:rgba(255,255,255,.6)}
+
+  /* ---------- CONTACTO ---------- */
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}
+  .contact-info h2{color:#fff;font-weight:800;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;margin-bottom:18px;letter-spacing:-.02em}
+  .contact-info p{color:rgba(255,255,255,.65);margin-bottom:36px;font-size:1.05rem}
+  .ci-item{display:flex;gap:15px;align-items:center;margin-bottom:20px;text-decoration:none}
+  .ci-item .ic{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s}
+  .ci-item:hover .ic{background:var(--orange)}
+  .ci-item .lbl{color:rgba(255,255,255,.5);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+  .ci-item .val{color:#fff;font-weight:600;font-size:1rem}
+  .form-card{background:#fff;border-radius:16px;padding:40px}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-family:'Montserrat';font-weight:600;font-size:.82rem;margin-bottom:8px;color:#333}
+  .field input,.field textarea,.field select{
+    width:100%;padding:14px 16px;border:1.5px solid #e3e3e0;border-radius:8px;font-family:'Inter';font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s;background:#fafafa;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,58,10,.12);background:#fff}
+  .field textarea{resize:vertical;min-height:110px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-card .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:8px;background:rgba(255,58,10,.08);color:var(--orange);font-size:.9rem;font-weight:500}
+  .form-msg.show{display:block}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#050505;color:#fff;padding:54px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-social{display:flex;gap:14px}
+  .foot-social a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;transition:.25s;text-decoration:none}
+  .foot-social a:hover{background:var(--orange);border-color:var(--orange)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;color:rgba(255,255,255,.4);font-size:.82rem}
+  .foot-bottom .tag{color:var(--orange);font-family:'Montserrat';font-weight:600}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-mark{display:none}
+    .serv-grid{grid-template-columns:repeat(2,1fr)}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr;gap:40px}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .nav-links{display:none}
+    .burger{display:flex}
+    .funnel{grid-template-columns:1fr}
+    .step{border-right:1px solid rgba(255,255,255,.12)!important}
+    .step .flow{top:auto;bottom:-13px;right:50%;transform:translateX(50%) rotate(90deg)}
+  }
+  @media(max-width:560px){
+    .sec{padding:72px 0}
+    .diff-grid{grid-template-columns:1fr}
+    .serv-grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr}
+    .values{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .form-card{padding:28px}
+    .why-card{padding:32px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#hero" class="logo nav-logo" id="navLogo" aria-label="Inboundify">
+      <span>inb</span><span class="iso">
+        <svg width="22" height="22" viewBox="0 0 100 100"><circle cx="40" cy="40" r="26" fill="none" stroke="#FF3A0A" stroke-width="15"/><circle cx="72" cy="72" r="16" fill="#FF3A0A"/></svg>
+      </span><span>undify</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodologia">Metodología</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#porque">Por qué</a></li>
+      <li><a href="#contacto" class="nav-cta">Solicitar diagnóstico</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios">Servicios</a>
+  <a href="#metodologia">Metodología</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#porque">Por qué</a>
+  <a href="#contacto" class="cta">Solicitar diagnóstico</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas id="nodes"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Paid Media &amp; Trafficker</span>
+        <h1>Transformamos inversión publicitaria en <span class="hl">crecimiento medible</span>.</h1>
+        <p class="lead">Diseñamos, ejecutamos y optimizamos sistemas de captación digital basados en datos. No vendemos publicaciones. Vendemos rendimiento.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar diagnóstico <span class="arrow">→</span></a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <svg viewBox="0 0 220 220"><circle cx="88" cy="88" r="60" fill="none" stroke="#FF3A0A" stroke-width="34"/><circle cx="160" cy="160" r="36" fill="#FF3A0A"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ============ CLIENTES (cintillo) ============ -->
+<!-- Para usar logos reales en imagen: reemplaza cada <span class="client-logo">Nombre</span>
+     por <img src="ruta/logo.svg" alt="Nombre" class="client-logo" style="height:30px;width:auto;opacity:.45;filter:grayscale(1)"> -->
+<section class="clients">
+  <div class="label">Marcas que eligieron rendimiento</div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="client-logo">Playa Blanca</span>
+      <span class="client-logo">MLG Group</span>
+      <span class="client-logo">AMIJAI</span>
+      <span class="client-logo">Bongo</span>
+      <span class="client-logo">Sankey</span>
+      <span class="client-logo">Arenas Travel Club</span>
+      <span class="client-logo">Academia ATM</span>
+      <span class="client-logo">arango+</span>
+      <span class="client-logo">Pacific Hills</span>
+      <span class="client-logo">Cines Modernos</span>
+      <span class="client-logo">Pro Iron</span>
+      <span class="client-logo">MAGNAVOX</span>
+      <!-- Copia duplicada para el loop continuo -->
+      <span class="client-logo">Playa Blanca</span>
+      <span class="client-logo">MLG Group</span>
+      <span class="client-logo">AMIJAI</span>
+      <span class="client-logo">Bongo</span>
+      <span class="client-logo">Sankey</span>
+      <span class="client-logo">Arenas Travel Club</span>
+      <span class="client-logo">Academia ATM</span>
+      <span class="client-logo">arango+</span>
+      <span class="client-logo">Pacific Hills</span>
+      <span class="client-logo">Cines Modernos</span>
+      <span class="client-logo">Pro Iron</span>
+      <span class="client-logo">MAGNAVOX</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIADOR ============ -->
+<section class="sec" id="diferenciador">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">El diferenciador</span>
+      <h2>La mayoría de las agencias mide lo que no importa.</h2>
+      <p>Mientras muchas venden alcance, likes y diseño bonito, nosotros nos enfocamos en una sola cosa: que cada dólar invertido genere clientes.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card them reveal">
+        <h3>Otras agencias</h3>
+        <ul class="diff-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Venden publicaciones y diseño gráfico</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Reportan métricas de vanidad</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Promesas vacías sin evidencia</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Decisiones basadas en opiniones</li>
+        </ul>
+      </div>
+      <div class="diff-card us reveal d1">
+        <h3><span class="dot">●</span> Inboundify</h3>
+        <ul class="diff-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF3A0A" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Vendemos crecimiento medible</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF3A0A" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Optimizamos sobre revenue real</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF3A0A" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Resultados con datos y evidencia</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF3A0A" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Cada decisión sale de los números</li>
+        </ul>
+      </div>
+      <div class="diff-statement reveal d2">
+        <p><span class="a">La prioridad no es la estética.</span><br><span class="b">La prioridad es el rendimiento.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="sec sec-soft" id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Qué hacemos</span>
+      <h2>Un sistema completo de adquisición de clientes.</h2>
+      <p>Desde la primera impresión hasta el cliente cerrado. Gestionamos cada etapa del recorrido con foco en conversión.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card reveal">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+        <h3>Meta Ads</h3>
+        <p>Campañas en Facebook e Instagram optimizadas para conversión y costo por resultado.</p>
+      </div>
+      <div class="serv-card reveal d1">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+        <h3>Google Ads</h3>
+        <p>Captura de demanda activa en buscador, display y performance max con intención real.</p>
+      </div>
+      <div class="serv-card reveal d2">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        <h3>TikTok Ads</h3>
+        <p>Contenido nativo que escala con audiencias frías y creatividades de alto rendimiento.</p>
+      </div>
+      <div class="serv-card reveal d3">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10" x2="8" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="16" y1="12" x2="16" y2="16"/></svg></div>
+        <h3>LinkedIn Ads</h3>
+        <p>Generación de leads B2B segmentando por cargo, industria y empresa.</p>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><polygon points="3 4 21 4 14 13 14 20 10 22 10 13 3 4"/></svg></div>
+        <h3>Embudos de conversión</h3>
+        <p>Recorridos diseñados para llevar al visitante de extraño a cliente paso a paso.</p>
+      </div>
+      <div class="serv-card reveal d1">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.3 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.5L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.3 2.5h5l.3-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></svg></div>
+        <h3>Automatización</h3>
+        <p>Flujos que nutren, segmentan y reactivan leads sin intervención manual.</p>
+      </div>
+      <div class="serv-card reveal d2">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.4" fill="#fff"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.4" fill="#fff"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2.4" fill="#fff"/></svg></div>
+        <h3>Optimización de campañas</h3>
+        <p>Mejora continua de pujas, audiencias y creatividades sobre datos en tiempo real.</p>
+      </div>
+      <div class="serv-card reveal d3">
+        <div class="serv-ic"><svg width="24" height="24" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><polyline points="7 14 11 9 14 12 20 5"/></svg></div>
+        <h3>Tracking y analítica</h3>
+        <p>Infraestructura de medición que atribuye cada conversión a su origen real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METODOLOGIA ============ -->
+<section class="sec sec-dark" id="metodologia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Metodología</span>
+      <h2>El recorrido que convierte.</h2>
+      <p>Cada campaña sigue un proceso claro de transformación progresiva del usuario, alineado con el embudo de conversión.</p>
+    </div>
+    <div class="funnel">
+      <div class="step reveal">
+        <div class="num">01</div>
+        <div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="42" fill="none" stroke="rgba(255,58,10,.3)" stroke-width="3"/></svg><span>V</span></div>
+        <h3>Visitante</h3>
+        <p>Atraemos tráfico cualificado con segmentación precisa y creatividades que detienen el scroll.</p>
+        <div class="flow">→</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="num">02</div>
+        <div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="42" fill="none" stroke="rgba(255,58,10,.6)" stroke-width="3"/></svg><span>L</span></div>
+        <h3>Lead</h3>
+        <p>Convertimos ese tráfico en contactos reales mediante embudos y ofertas optimizadas.</p>
+        <div class="flow">→</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="num">03</div>
+        <div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="42" fill="none" stroke="#FF3A0A" stroke-width="4"/></svg><span>C</span></div>
+        <h3>Cliente</h3>
+        <p>Nutrimos y reactivamos hasta cerrar la venta, midiendo cada paso del proceso.</p>
+        <div class="flow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="sec" id="resultados">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Resultados</span>
+      <h2>Cada dólar invertido trabaja con un propósito.</h2>
+      <p>Analizamos, probamos y ajustamos constantemente para llevar el rendimiento de cada campaña al punto más alto posible.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric reveal">
+        <div class="val" data-target="37" data-suffix="%"><span class="u"></span>0</div>
+        <div class="lbl">Reducción promedio de CPL en los primeros 60 días</div>
+      </div>
+      <div class="metric reveal d1">
+        <div class="val" data-target="4.2" data-suffix="x" data-decimal="1">0</div>
+        <div class="lbl">ROAS promedio en campañas optimizadas</div>
+      </div>
+      <div class="metric reveal d2">
+        <div class="val" data-prefix="+" data-target="30" data-suffix="">0</div>
+        <div class="lbl">Marcas escaladas con paid media</div>
+      </div>
+      <div class="metric reveal d3">
+        <div class="val" data-prefix="+" data-target="10" data-suffix="">0</div>
+        <div class="lbl">Años de experiencia en medios pagos</div>
+      </div>
+    </div>
+      <div class="res-note reveal">
+      <svg width="18" height="18" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke="#FF3A0A"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Indicadores de referencia basados en cuentas gestionadas. Los resultados varían según industria, mercado e inversión.
+      </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE ============ -->
+<section class="sec sec-soft" id="porque">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="reveal">
+        <span class="eyebrow">Por qué Inboundify</span>
+        <h2 style="font-weight:800;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:30px">Performance antes que opiniones.</h2>
+        <div class="values">
+          <div class="value">
+            <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <div><h4>Orientación a resultados</h4><p>Trabajamos sobre objetivos de negocio, no sobre métricas vanidosas.</p></div>
+          </div>
+          <div class="value">
+            <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div><h4>Transparencia</h4><p>Acceso total a los datos. Sin cajas negras ni reportes maquillados.</p></div>
+          </div>
+          <div class="value">
+            <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+            <div><h4>Pensamiento analítico</h4><p>Cada hipótesis se prueba, se mide y se ajusta con base en evidencia.</p></div>
+          </div>
+          <div class="value">
+            <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div><h4>Mejora continua</h4><p>Optimizamos sin descanso. Lo bueno de hoy es el punto de partida de mañana.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-card reveal d1">
+        <p class="qt">Mientras otros adivinan, nosotros <span class="hl">medimos</span>. Cada clic debe generar valor.</p>
+        <div class="arche">
+          <div>
+            <div class="t">Arquetipo</div>
+            <div class="n">El Sabio</div>
+            <p>Conocimiento, análisis y optimización constante.</p>
+          </div>
+          <div>
+            <div class="t">Arquetipo</div>
+            <div class="n">El Mago</div>
+            <p>Transformar datos e inversión en crecimiento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec sec-dark" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Hablemos</span>
+        <h2>Solicita tu diagnóstico gratuito.</h2>
+        <p>Cuéntanos sobre tu negocio y analizamos juntos dónde está la mayor oportunidad de rendimiento para tu inversión.</p>
+        <a class="ci-item" href="mailto:hola@inbndfy.com">
+          <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+          <div><div class="lbl">Email</div><div class="val">hola@inbndfy.com</div></div>
+        </a>
+        <a class="ci-item" href="tel:+50764976243">
+          <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><div class="lbl">Teléfono</div><div class="val">+507 6497 6243</div></div>
+        </a>
+        <a class="ci-item" href="https://www.instagram.com/inboundify/" target="_blank" rel="noopener">
+          <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FF3A0A"/></svg></div>
+          <div><div class="lbl">Instagram</div><div class="val">@inboundify</div></div>
+        </a>
+        <a class="ci-item" href="https://www.linkedin.com/company/inboundify-agency/" target="_blank" rel="noopener">
+          <div class="ic"><svg width="20" height="20" fill="none" stroke="#FF3A0A" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-10h4v1.5"/><rect x="2" y="9" width="4" height="11"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div><div class="lbl">LinkedIn</div><div class="val">Inboundify Agency</div></div>
+        </a>
+      </div>
+      <div class="form-card reveal d1">
+        <div class="form-row">
+          <div class="field"><label for="nombre">Nombre</label><input type="text" id="nombre" placeholder="Tu nombre"></div>
+          <div class="field"><label for="empresa">Empresa</label><input type="text" id="empresa" placeholder="Tu empresa"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="email">Email</label><input type="email" id="email" placeholder="tu@correo.com"></div>
+          <div class="field"><label for="telefono">Teléfono</label><input type="tel" id="telefono" placeholder="+507 0000 0000"></div>
+        </div>
+        <div class="field">
+          <label for="presupuesto">Inversión mensual estimada en pauta</label>
+          <select id="presupuesto">
+            <option value="">Selecciona un rango</option>
+            <option>Menos de $1,000</option>
+            <option>$1,000 – $3,000</option>
+            <option>$3,000 – $10,000</option>
+            <option>Más de $10,000</option>
+          </select>
+        </div>
+        <div class="field"><label for="mensaje">¿Qué quieres lograr?</label><textarea id="mensaje" placeholder="Cuéntanos brevemente sobre tu negocio y tus objetivos"></textarea></div>
+        <button class="btn btn-primary" id="sendBtn">Enviar solicitud <span class="arrow">→</span></button>
+        <div class="form-msg" id="formMsg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="#hero" class="logo" style="color:#fff;font-size:1.5rem">
+        <span>inb</span><span class="iso"><svg width="22" height="22" viewBox="0 0 100 100"><circle cx="40" cy="40" r="26" fill="none" stroke="#FF3A0A" stroke-width="15"/><circle cx="72" cy="72" r="16" fill="#FF3A0A"/></svg></span><span>undify</span>
+      </a>
+      <div class="foot-social">
+        <a href="https://www.instagram.com/inboundify/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+        <a href="https://www.linkedin.com/company/inboundify-agency/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-10h4v1.5"/><rect x="2" y="9" width="4" height="11"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="mailto:hola@inbndfy.com" aria-label="Email"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Inboundify. Agencia de marketing digital — Paid Media &amp; Trafficker.</span>
+      <span class="tag">Cada clic debe generar valor.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== NAV scroll state =====
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+
+  // ===== Mobile menu =====
+  const burger=document.getElementById('burger');
+  const mm=document.getElementById('mobileMenu');
+  burger.addEventListener('click',()=>mm.classList.toggle('open'));
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+  // ===== Reveal on scroll =====
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ===== Animated counters =====
+  const counterIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target;
+      const target=parseFloat(el.dataset.target);
+      const dec=parseInt(el.dataset.decimal||'0');
+      const prefix=el.dataset.prefix||'';
+      const suffix=el.dataset.suffix||'';
+      let start=0;const dur=1400;const t0=performance.now();
+      function tick(now){
+        const p=Math.min((now-t0)/dur,1);
+        const eased=1-Math.pow(1-p,3);
+        const v=(target*eased).toFixed(dec);
+        el.textContent=prefix+v+suffix;
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.metric .val').forEach(el=>counterIO.observe(el));
+
+  // ===== Hero node network =====
+  const canvas=document.getElementById('nodes');
+  const ctx=canvas.getContext('2d');
+  let w,h,pts;
+  function resize(){
+    w=canvas.width=canvas.offsetWidth;
+    h=canvas.height=canvas.offsetHeight;
+    const count=Math.min(80,Math.floor(w*h/16000));
+    pts=Array.from({length:count},()=>({
+      x:Math.random()*w,y:Math.random()*h,
+      vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+      r:Math.random()*1.8+.8,
+      o:Math.random()>.82
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;
+      if(p.y<0||p.y>h)p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.o?'rgba(255,58,10,.9)':'rgba(255,255,255,.55)';
+      ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j];
+        const dx=p.x-q.x,dy=p.y-q.y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          const alpha=(1-d/130)*.22;
+          ctx.strokeStyle=(p.o||q.o)?'rgba(255,58,10,'+alpha+')':'rgba(255,255,255,'+alpha+')';
+          ctx.lineWidth=.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize();draw();
+  window.addEventListener('resize',resize);
+
+  // ===== Formulario con envío automático (Formspree) =====
+  // PASO ÚNICO PARA ACTIVARLO: crea un formulario gratis en https://formspree.io
+  // (conéctalo a hola@inbndfy.com) y reemplaza TU_ID_DE_FORMSPREE por el ID que te den.
+  const FORM_ENDPOINT='https://formspree.io/f/TU_ID_DE_FORMSPREE';
+  const sendBtn=document.getElementById('sendBtn');
+  const msg=document.getElementById('formMsg');
+  function showMsg(text,ok){
+    msg.textContent=text;
+    msg.style.background=ok?'rgba(31,157,87,.1)':'rgba(255,58,10,.08)';
+    msg.style.color=ok?'#1f9d57':'var(--orange)';
+    msg.classList.add('show');
+  }
+  sendBtn.addEventListener('click',async()=>{
+    const nombre=document.getElementById('nombre').value.trim();
+    const empresa=document.getElementById('empresa').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const telefono=document.getElementById('telefono').value.trim();
+    const presupuesto=document.getElementById('presupuesto').value;
+    const mensaje=document.getElementById('mensaje').value.trim();
+    if(!nombre||!email){showMsg('Por favor completa al menos tu nombre y email.',false);return;}
+
+    const original=sendBtn.innerHTML;
+    sendBtn.disabled=true;
+    sendBtn.style.opacity='.7';
+    sendBtn.innerHTML='Enviando…';
+
+    const data={
+      _subject:`Solicitud de diagnóstico — ${nombre}${empresa?' ('+empresa+')':''}`,
+      Nombre:nombre,Empresa:empresa,Email:email,Teléfono:telefono,
+      'Inversión mensual estimada':presupuesto,Mensaje:mensaje
+    };
+
+    try{
+      const res=await fetch(FORM_ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data)
+      });
+      if(res.ok){
+        showMsg('Solicitud enviada. Te responderemos pronto.',true);
+        ['nombre','empresa','email','telefono','mensaje'].forEach(id=>document.getElementById(id).value='');
+        document.getElementById('presupuesto').value='';
+      }else{
+        showMsg('No se pudo enviar. Escríbenos directo a hola@inbndfy.com.',false);
+      }
+    }catch(err){
+      showMsg('No se pudo enviar. Escríbenos directo a hola@inbndfy.com.',false);
+    }finally{
+      sendBtn.disabled=false;
+      sendBtn.style.opacity='1';
+      sendBtn.innerHTML=original;
+    }
+  });
+</script>
+</body>
+</html>
